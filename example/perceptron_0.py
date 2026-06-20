@@ -5,9 +5,9 @@ import numpy as np
 
 # Perceptron learning algorithm implementation
 # Initialize weights and parameters
-w = [-3, 3]
-w0 = -3
-epochs = 1
+w = [0, 0]
+w0 = 0
+epochs = 3
 errors = 0
 with_offset = True
 

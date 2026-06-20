@@ -4,7 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-`linear_class_learn` is a learning tool for visualizing and representing the training of linear classifiers. The project is in its earliest stage — no source files exist yet beyond this file and the README.
+`linear_class_learn` is a learning tool for visualizing and representing the training of linear classifiers.
+This is a learning project for me, I want it to be simple and clear in every step so I can understand what is happening.
+
+Inside PLAN.md file there is a description of the project development, goals and progress. Check and update this file every time changes are made.
 
 ## Setup & Commands
 
@@ -27,3 +30,10 @@ Run the perceptron example (step through with any key press):
 ```bash
 python example/perceptron_0.py
 ```
+
+## Coding standards
+
+- Keep it simple. No over-engineering, no unnecessary defensive code, no extra features.
+- Use latest library versions and idiomatic patterns.
+- No emojis anywhere.
+- When debugging: identify root cause with evidence before applying a fix.
