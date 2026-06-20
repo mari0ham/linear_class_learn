@@ -31,6 +31,12 @@ Run the perceptron example (step through with any key press):
 python example/perceptron_0.py
 ```
 
+Run the Streamlit app locally:
+
+```bash
+streamlit run app.py
+```
+
 ## Coding standards
 
 - Keep it simple. No over-engineering, no unnecessary defensive code, no extra features.
