@@ -49,10 +49,10 @@ The phases below follow this order deliberately:
 ---
 
 ## Phase 5 — Deployment
-- [ ] `README.md` expanded with project description and live link
-- [ ] Connect repo to Streamlit Community Cloud
-- [ ] Confirm public URL works and add live link to `README.md`
-- [ ] Add project to datascienceportfol.io
+- [x] `README.md` expanded with project description and live link
+- [x] Connect repo to Streamlit Community Cloud
+- [x] Confirm public URL works and add live link to `README.md`
+- [x] Add project to datascienceportfol.io
 
 ---
 

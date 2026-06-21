@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `linear_class_learn` is a learning tool for visualizing and representing the training of linear classifiers.
 This is a learning project for me, I want it to be simple and clear in every step so I can understand what is happening.
 
-Inside PLAN.md file there is a description of the project development, goals and progress. Check and update this file every time changes are made.
+Inside `docs/PLAN.md` there is a description of the project development, goals and progress. Check and update this file every time changes are made.
 
 ## Setup & Commands
 
