@@ -61,3 +61,74 @@ The phases below follow this order deliberately:
 - [ ] SVM (hard-margin)
 - [ ] Side-by-side comparison of algorithms
 - [ ] Non-linearly separable data + show failure modes
+
+
+## Features
+
+### App layout
+
+The page uses `layout="wide"` with three zones:
+- **Left sidebar** (`st.sidebar`): dataset and training controls, plus a brief description of the perceptron below a divider.
+- **Main area — left column** (`col_plot`, ratio 3): step slider above, matplotlib plot below.
+- **Main area — right column** (`col_info`, ratio 2): calculations panel (see below).
+- **Summary row**: three `st.metric` cells (epochs run, weight updates, converged) and the final weights, below a divider.
+
+Font sizes are controlled by two constants at the top of `app.py`:
+- `FONT_SIZE` (px) — drives all Streamlit text via an injected `<style>` block.
+- `PLOT_FONT_SIZE` (pt) — passed into `plot_step()` and applied to the matplotlib title and tick labels.
+
+---
+
+### Calculations panel (`col_info`)
+
+Implemented in `show_calculations(X, y, history, step_idx, lr)` in `app.py`.
+
+The pre-update weights for the current step are derived as `history[step_idx - 1]` (or zeros for step 0), because `history` stores weights **after** each step.
+
+**Block 1 — static formulas (inline markdown, never change)**
+
+Three lines in a single `st.markdown()` call:
+```
+Decision boundary   w₁x₁ + w₂x₂ + w₀ = 0
+Classifier          ŷ = sign(w₁x₁ + w₂x₂ + w₀)
+Weights             w = [w₁, w₂], w₀ = value        ← pre-update values
+```
+
+**Block 2 — update rule (always visible `st.latex` block)**
+
+A `\begin{cases}` bracket showing both branches at all times:
+```
+{ no update                          if y(w·x + w₀) > 0
+{ wⱼ ← wⱼ + α·y·xⱼ                 if y(w·x + w₀) ≤ 0
+{ w₀ ← w₀ + α·y
+```
+
+**Block 3 — classification check**
+
+Label and condition on the same line via inline markdown:
+```
+Classification check   y(w·x + w₀) ≤ 0 ?
+```
+Followed by a `st.latex` block showing the full numerical evaluation:
+```
+y · (w₁·x₁ + w₂·x₂ + w₀) = result
+```
+
+**Block 4 — status and applied update (always same height)**
+
+Both branches render identically structured content to prevent layout shift:
+
+- *Misclassified*: `st.error` box + 3-line `st.markdown` with the applied calculations:
+  ```
+  w₁: old + α·y·x₁ = new
+  w₂: old + α·y·x₂ = new
+  w₀: old + α·y    = new
+  ```
+- *Correct*: `st.success` box + 3-line `st.markdown` showing the unchanged values:
+  ```
+  w₁ = value
+  w₂ = value
+  w₀ = value
+  ```
+
+The three-line structure in both branches is intentional — it keeps the panel height constant as the slider moves, preventing the plot and panel from shifting position.

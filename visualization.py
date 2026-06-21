@@ -14,15 +14,20 @@ def _grid(X):
     return x_min, x_max, y_min, y_max, xx, yy
 
 
-def _draw(ax, X, y, step, x_min, x_max, y_min, y_max, xx, yy):
+def _draw(ax, X, y, step, x_min, x_max, y_min, y_max, xx, yy, font_size=8):
     ax.clear()
     w, w0 = step["w"], step["w0"]
     x_range = np.linspace(x_min, x_max, 200)
 
-    # Background shading
+    # Background shading — guard against all-zero weights at step 0
     Z = w0 + w[0] * xx + w[1] * yy
-    ax.contourf(xx, yy, Z, levels=[Z.min(), 0, Z.max()],
-                colors=["#ff9999", "#9999ff"], alpha=0.25)
+    z_min, z_max = Z.min(), Z.max()
+    if z_min < z_max:
+        levels = [z_min, 0, z_max] if z_min < 0 < z_max else [z_min, z_max]
+        colors = ["#ff9999", "#9999ff"] if len(levels) == 3 else (
+            ["#ff9999"] if z_max <= 0 else ["#9999ff"]
+        )
+        ax.contourf(xx, yy, Z, levels=levels, colors=colors, alpha=0.25)
 
     # Decision boundary
     if w[1] != 0:
@@ -34,27 +39,32 @@ def _draw(ax, X, y, step, x_min, x_max, y_min, y_max, xx, yy):
     point_colors = ["#3355ff" if label == 1 else "#ff3333" for label in y]
     edges = ["black" if j == step["sample"] else "white" for j in range(len(X))]
     ax.scatter(X[:, 0], X[:, 1], c=point_colors, edgecolors=edges,
-               linewidths=2, s=90, zorder=3)
+               linewidths=2, s=30, zorder=3)
 
     ax.axhline(0, color="black", lw=0.5)
     ax.axvline(0, color="black", lw=0.5)
     ax.set_xlim(x_min, x_max)
     ax.set_ylim(y_min, y_max)
-    ax.set_aspect("equal", adjustable="box")
     ax.grid(True, alpha=0.3)
+    ax.tick_params(labelsize=font_size - 2)
 
-    status = "misclassified — weights updated" if step["misclassified"] else "correctly classified"
+    xi = X[step["sample"]]
+    yi = y[step["sample"]]
+    fmt = lambda v: str(int(v)) if v == int(v) else f"{v:.2f}"
     ax.set_title(
-        f"Epoch {step['epoch'] + 1}  ·  Sample {step['sample']}  ·  {status}\n"
-        f"w = [{w[0]:.2f}, {w[1]:.2f}]   w₀ = {w0:.2f}"
+        f"Epoch {step['epoch'] + 1}  ·  Sample {step['sample']}  ·  "
+        f"x = [{fmt(xi[0])}, {fmt(xi[1])}]  ·  y = {fmt(yi)}",
+        fontsize=font_size, pad=3
     )
 
 
-def plot_step(X, y, history, step_idx):
+def plot_step(X, y, history, step_idx, font_size=8):
     """Return a matplotlib Figure for a single training step (Streamlit-ready)."""
     X = np.array(X, dtype=float)
-    fig, ax = plt.subplots(figsize=(6, 5))
-    _draw(ax, X, y, history[step_idx], *_grid(X))
+    bounds = _grid(X)
+    fig, ax = plt.subplots(figsize=(3.0, 2.5), dpi=120)
+    fig.subplots_adjust(top=0.88, bottom=0.08, left=0.08, right=0.97)
+    _draw(ax, X, y, history[step_idx], *bounds, font_size=font_size)
     return fig
 
 
